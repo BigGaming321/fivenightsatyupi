@@ -30,6 +30,7 @@ void PowerManager::_ready() {
     light_overlay = memnew(ColorRect);
     light_overlay->set_anchors_preset(Control::PRESET_FULL_RECT);
     light_overlay->set_color(Color(0.0f, 0.0f, 0.0f, 0.45f));
+    light_overlay->set_mouse_filter(Control::MOUSE_FILTER_IGNORE);
     canvas->add_child(light_overlay);
     apply_light_state(); 
 }
@@ -39,8 +40,13 @@ void PowerManager::_process(double delta) {
 
     float drain = 0.0f;
 
-    if (lights_on)
+    if (lights_on) {
         drain += base_drain;
+        if (night_manager) {
+            night_manager->notify_light_on(true);
+            night_manager->notify_light_on(false);
+        }
+    }
 
     if (camera_manager && camera_manager->is_open())
         drain += camera_drain;
@@ -83,6 +89,10 @@ void PowerManager::toggle_lights() {
         camera_manager->close_cameras();
 
     apply_light_state();
+    if (lights_on && night_manager) {
+        night_manager->notify_light_on(true);
+        night_manager->notify_light_on(false);
+    }
 }
 
 void PowerManager::apply_light_state() {
