@@ -33,11 +33,6 @@ void MainMenu::_bind_methods() {
 }
 
 void MainMenu::_ready() {
-    ResourceLoader* rl = ResourceLoader::get_singleton();
-    guide_pages.push_back(rl->load("res://icon.svg"));
-    guide_pages.push_back(rl->load("res://icon.svg"));
-    guide_pages.push_back(rl->load("res://icon.svg"));
-
     get_node<VBoxContainer>("Menu_Buttons")->set_visible(true);
     get_node<Panel>("Settings_Background")->set_visible(false);
     get_node<Panel>("HowtoPlay_Background")->set_visible(false);
@@ -143,6 +138,7 @@ void MainMenu::on_exit_pressed() {
 // HOW TO PLAY
 
 void MainMenu::update_tutorial_page() {
+    if (current_page < 0 || current_page >= (int)guide_pages.size()) return;
     TextureRect* img = get_node<TextureRect>("HowtoPlay_Background/GuideImage");
     if (img && guide_pages[current_page].is_valid()) {
         img->set_texture(guide_pages[current_page]);
@@ -166,7 +162,6 @@ void MainMenu::on_next_pressed() {
     get_node<TextureRect>("HowtoPlay_Background/GuideImage")->set_visible(true);
     get_node<Button>("HowtoPlay_Background/NextButton")->set_visible(false);
     get_node<Button>("HowtoPlay_Background/PrevButton")->set_visible(true);
-    update_tutorial_page();
 }
 
 void MainMenu::on_prev_pressed() {
