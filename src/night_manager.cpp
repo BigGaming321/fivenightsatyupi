@@ -42,11 +42,17 @@ void NightManager::_ready() {
     build_end_screens();
     build_start_overlay();
 
+    power_manager = get_parent() ? get_parent()->get_node<PowerManager>("PowerManager") : nullptr;
+    if (!power_manager)
+        UtilityFunctions::printerr("NightManager: PowerManager not found -- power won't reset between nights");
+
     // Spawn all animatronics once. They persist across all 5 nights.
     auto spawn = [&](Animatronic* a) {
         a->set_gameover_image(gameover_image);
         a->set_youwin_image(youwin_image);
         add_child(a);
+        if (power_manager)
+            a->connect("power_drained", callable_mp(power_manager, &PowerManager::drain_power));
         animatronics.push_back(a);
     };
 
@@ -59,10 +65,6 @@ void NightManager::_ready() {
 
     show_night_overlay(current_night);
     UtilityFunctions::print("NightManager: ready -- showing Night 1 intro");
-
-    power_manager = get_parent() ? get_parent()->get_node<PowerManager>("PowerManager") : nullptr;
-    if (!power_manager)
-        UtilityFunctions::printerr("NightManager: PowerManager not found -- power won't reset between nights");
 }
 
 // NightManager -- _process

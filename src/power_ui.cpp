@@ -106,6 +106,10 @@ void PowerUI::_process(double delta) {
     if (power_manager->is_power_out()) {
         if (!blackout_triggered) trigger_blackout();
     } else {
+        if (blackout_triggered) {
+            blackout_triggered = false;
+            if (dim_overlay) dim_overlay->hide();
+        }
         update_bar(power_manager->get_power());
     }
 

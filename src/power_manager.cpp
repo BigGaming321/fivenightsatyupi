@@ -37,6 +37,7 @@ void PowerManager::_ready() {
 
 void PowerManager::_process(double delta) {
     if (power_out) return;
+    if (!night_manager || !night_manager->is_night_active()) return;
 
     float drain = 0.0f;
 
@@ -77,6 +78,17 @@ void PowerManager::reset_power() {
     apply_light_state(); 
 
     UtilityFunctions::print("PowerManager: power reset to 100");
+}
+
+void PowerManager::drain_power(float amount) {
+    if (power_out || amount <= 0.0f) return;
+    if (!night_manager || !night_manager->is_night_active()) return;
+
+    power -= amount;
+    if (power <= 0.0f) {
+        power = 0.0f;
+        on_power_out();
+    }
 }
 
 void PowerManager::toggle_lights() {
@@ -123,4 +135,5 @@ void PowerManager::_bind_methods() {
     ClassDB::bind_method(D_METHOD("are_lights_on"), &PowerManager::are_lights_on);
     ClassDB::bind_method(D_METHOD("toggle_lights"), &PowerManager::toggle_lights);
     ClassDB::bind_method(D_METHOD("reset_power"),   &PowerManager::reset_power);
+    ClassDB::bind_method(D_METHOD("drain_power", "amount"), &PowerManager::drain_power);
 }

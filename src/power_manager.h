@@ -37,6 +37,7 @@ public:
     void toggle_lights();
 
     void reset_power();
+    void drain_power(float amount);
 
     float get_power()     const { return power;     }
     bool  is_power_out()  const { return power_out; }
