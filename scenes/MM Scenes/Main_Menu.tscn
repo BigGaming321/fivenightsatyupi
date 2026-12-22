@@ -580,9 +580,3 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_ypbkr")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_6gk53")
 theme_override_styles/hover = SubResource("StyleBoxFlat_goikr")
 text = "Back to Menu"
-
-[connection signal="pressed" from="Menu_Buttons/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="Menu_Buttons/HowToPlay" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="Menu_Buttons/Settings" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="Menu_Buttons/Exit" to="." method="_on_exit_pressed"]
-[connection signal="pressed" from="Settings_Background/Back" to="." method="_on_back_pressed"]

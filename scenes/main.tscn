@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://ca0yjsgk1ca78" path="res://assets/doors/door_right_closed.png" id="5_tefeu"]
 [ext_resource type="AudioStream" uid="uid://c0q38hd8dib01" path="res://assets/Gameplay music & suffix/game-bg-music.mp3" id="6_tipki"]
 [ext_resource type="AudioStream" uid="uid://crfqmq35khhym" path="res://assets/Gameplay music & suffix/doors_sfx.mp3" id="7_85g3d"]
+[ext_resource type="Texture2D" uid="uid://bld0y0gsktds1" path="res://assets/images/map.png" id="8_maptex"]
+[ext_resource type="Script" uid="uid://ecvpa8iuyq0n" path="res://scenes/map_overlay.gd" id="9_mapscr"]
 
 [node name="Main" type="Node2D" unique_id=299251246]
 visible = false
@@ -106,3 +108,16 @@ playback_type = 1
 [node name="DoorsSfx" type="AudioStreamPlayer" parent="." unique_id=1578244332]
 stream = ExtResource("7_85g3d")
 bus = &"SFX"
+
+[node name="MapLayer" type="CanvasLayer" parent="."]
+layer = 13
+script = ExtResource("9_mapscr")
+
+[node name="Map" type="TextureRect" parent="MapLayer"]
+offset_left = 1200.0
+offset_top = 660.0
+offset_right = 1920.0
+offset_bottom = 1065.0
+mouse_filter = 2
+texture = ExtResource("8_maptex")
+expand_mode = 1
