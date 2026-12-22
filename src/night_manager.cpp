@@ -154,6 +154,7 @@ void NightManager::fade_from_black(float duration) {
 // Night lifecycle
 
 void NightManager::on_night_cleared() {
+    if (power_out_timer) power_out_timer->stop();
     if (current_night >= 5) {
         on_true_ending();
         return;
@@ -204,6 +205,7 @@ void NightManager::advance_to_next_night() {
     fade_from_black(0.5f);
 }
 void NightManager::on_game_over() {
+    if (power_out_timer) power_out_timer->stop();
 
     if (bg_music && bg_music->is_playing()) {
         bg_music->stop();
@@ -423,6 +425,24 @@ void NightManager::notify_light_on(bool left_side) {
 }
 
 void NightManager::notify_power_out() {
+    if (!is_night_active()) return;
+    for (auto* a : animatronics) if (a) a->notify_power_out();
+    if (bg_music && bg_music->is_playing()) bg_music->stop();
+
+    if (!power_out_timer) {
+        power_out_timer = memnew(Timer);
+        power_out_timer->set_one_shot(true);
+        add_child(power_out_timer);
+        power_out_timer->connect("timeout", callable_mp(this, &NightManager::on_power_out_jumpscare));
+    }
+    power_out_timer->start(4.0f);
+}
+
+void NightManager::on_power_out_jumpscare() {
+    if (!is_night_active()) return;
+    if (!animatronics.empty() && animatronics[0]) {
+        animatronics[0]->trigger_jumpscare();
+    }
 }
 
 void NightManager::play_troll() {
@@ -450,6 +470,7 @@ int NightManager::get_active_count() const {
 
 
 void NightManager::go_to_main_menu() {
+    if (power_out_timer) power_out_timer->stop();
     if (click_sfx && click_sfx->is_inside_tree()) click_sfx->play();
     if (bg_music && bg_music->is_playing()) {
         bg_music->stop();
@@ -481,5 +502,6 @@ void NightManager::_bind_methods() {
     ClassDB::bind_method(D_METHOD("on_youwin_hold_done"),           &NightManager::on_youwin_hold_done);
     ClassDB::bind_method(D_METHOD("advance_to_next_night"),         &NightManager::advance_to_next_night);
     ClassDB::bind_method(D_METHOD("go_to_main_menu"),               &NightManager::go_to_main_menu);
+    ClassDB::bind_method(D_METHOD("on_power_out_jumpscare"),        &NightManager::on_power_out_jumpscare);
     ClassDB::bind_method(D_METHOD("_return_to_menu"), &NightManager::_return_to_menu);
 }

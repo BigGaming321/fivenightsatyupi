@@ -93,6 +93,7 @@ private:
 
     CanvasLayer* fade_canvas  = nullptr;
     ColorRect*   fade_rect    = nullptr;
+    Timer*       power_out_timer = nullptr;
 
     void fade_to_black(float duration, const Callable& on_done);
     void fade_from_black(float duration);
@@ -113,6 +114,7 @@ private:
     void on_youwin_hold_done();       // hold timer callback: fade out YOU WIN
     void advance_to_next_night();     // final callback: swap to next night overlay
     void on_game_over();
+    void on_power_out_jumpscare();
     void _return_to_menu();
     void on_true_ending();
 };

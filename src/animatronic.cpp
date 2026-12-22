@@ -137,6 +137,11 @@ void Animatronic::reset_for_next_night() {
 
 void Animatronic::_process(double delta) {
     if (game_over || game_won)               return;
+    if (state == AnimatronicState::JUMPSCARING) {
+        jumpscare_timer -= static_cast<float>(delta);
+        if (jumpscare_timer <= 0.0f) end_jumpscare();
+        return;
+    }
     if (state == AnimatronicState::INACTIVE) return;
     if (power_out)                           return;
 
@@ -205,12 +210,6 @@ void Animatronic::_process(double delta) {
                 trigger_jumpscare();
             }
         }
-        return;
-    }
-
-    if (state == AnimatronicState::JUMPSCARING) {
-        jumpscare_timer -= dt;
-        if (jumpscare_timer <= 0.0f) end_jumpscare();
         return;
     }
 
