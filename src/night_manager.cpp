@@ -16,11 +16,11 @@ using namespace godot;
 // Night configuration table
 
 const NightConfig NightManager::NIGHTS[5] = {
-    { 1, 60.0f, 1.15f, "", "" },   // shown via assets/night/night1.png
-    { 2, 60.0f, 1.00f, "", "" },   // shown via assets/night/night2.png
-    { 3, 60.0f, 0.90f, "", "" },   // shown via assets/night/night3.png
-    { 4, 60.0f, 0.80f, "", "" },   // shown via assets/night/night4.png
-    { 5, 60.0f, 0.70f, "", "" },   // shown via assets/night/night5.png
+    { 1, 60.0f, 1.00f, "", "" },   // shown via assets/night/night1.png
+    { 2, 60.0f, 0.90f, "", "" },   // shown via assets/night/night2.png
+    { 3, 60.0f, 0.80f, "", "" },   // shown via assets/night/night3.png
+    { 4, 60.0f, 0.68f, "", "" },   // shown via assets/night/night4.png
+    { 5, 60.0f, 0.55f, "", "" },   // shown via assets/night/night5.png
 };
 
 // File-local helper
@@ -439,7 +439,7 @@ void NightManager::notify_power_out() {
         add_child(power_out_timer);
         power_out_timer->connect("timeout", callable_mp(this, &NightManager::on_power_out_jumpscare));
     }
-    power_out_timer->start(6.0f);
+    power_out_timer->start(4.5f);
 }
 
 void NightManager::on_power_out_jumpscare() {

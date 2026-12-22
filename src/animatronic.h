@@ -171,7 +171,7 @@ private:
         speed_multiplier = (mult > 0.0f) ? mult : 1.0f;
     }
 
-    float spawn_delay_min = 8.0f;   
+    float spawn_delay_min = 6.0f;   
     float spawn_delay_max = 30.0f; 
 
     void do_spawn();
@@ -221,7 +221,7 @@ protected:
     void        on_move()            override;
     static void _bind_methods() {}
 private:
-    float        camera_blind_duration = 3.0f;
+    float        camera_blind_duration = 4.0f;
     TextureRect* my_static_overlay     = nullptr;
 };
 
@@ -238,7 +238,7 @@ protected:
     void        on_move()            override;
     static void _bind_methods() {}
 private:
-    float power_drain_amount = 3.5f;
+    float power_drain_amount = 5.5f;
 };
 
 // Oble — Night 4.  Statue: frozen while the player watches this cam.

@@ -179,7 +179,7 @@ void Animatronic::_process(double delta) {
             if (blocked) {
                 waiting_at_door = false;
 
-                bool despawn = rng->randf() < 0.65f;
+                bool despawn = rng->randf() < 0.55f;
                 if (despawn) {
                     UtilityFunctions::print(get_name_str(), ": door blocked -- despawning");
                     hide_cam_overlay();
@@ -390,9 +390,9 @@ void Animatronic::_bind_methods() {
 void Dean::setup() {
     all_cams           = {0, 1, 2, 3, 4};
     attack_cams        = {0};
-    move_interval_min  = 12.0f;
-    move_interval_max  = 20.0f;
-    door_reaction_time = 7.0f;
+    move_interval_min  = 10.0f;
+    move_interval_max  = 17.0f;
+    door_reaction_time = 5.5f;
     cam_layer          = 10;
     jumpscare_layer    = 15;
 }
@@ -402,9 +402,9 @@ void Dean::setup() {
 void Student::setup() {
     all_cams           = {1, 2, 3, 4};
     attack_cams        = {1};
-    move_interval_min  = 11.0f;
-    move_interval_max  = 18.0f;
-    door_reaction_time = 6.5f;
+    move_interval_min  = 9.0f;
+    move_interval_max  = 15.0f;
+    door_reaction_time = 5.0f;
     cam_layer          = 10;
     jumpscare_layer    = 16;
 }
@@ -438,9 +438,9 @@ void Librarian::_ready() {
 void Librarian::setup() {
     all_cams           = {0, 1, 2, 3, 4};
     attack_cams        = {0, 1};
-    move_interval_min  = 12.0f;
-    move_interval_max  = 20.0f;
-    door_reaction_time = 7.0f;
+    move_interval_min  = 11.0f;
+    move_interval_max  = 18.0f;
+    door_reaction_time = 5.5f;
     cam_layer          = 11;
     jumpscare_layer    = 17;
 }
@@ -467,9 +467,9 @@ void Librarian::on_move() {
 void Janitor::setup() {
     all_cams           = {0, 1, 2, 3, 4};
     attack_cams        = {0, 1};
-    move_interval_min  = 10.0f;
-    move_interval_max  = 16.0f;
-    door_reaction_time = 7.0f;
+    move_interval_min  = 8.0f;
+    move_interval_max  = 14.0f;
+    door_reaction_time = 5.5f;
     cam_layer          = 10;
     jumpscare_layer    = 18;
 }
@@ -484,9 +484,9 @@ void Janitor::on_move() {
 void Oble::setup() {
     all_cams           = {0, 1, 2, 3, 4};
     attack_cams        = {0, 1};
-    move_interval_min  = 8.0f;
-    move_interval_max  = 13.0f;
-    door_reaction_time = 5.5f;
+    move_interval_min  = 6.5f;
+    move_interval_max  = 11.0f;
+    door_reaction_time = 4.0f;
     cam_layer          = 10;
     jumpscare_layer    = 19;
 }
@@ -500,17 +500,17 @@ bool Oble::can_move() {
 void RyanAnimatronic::setup() {
     all_cams           = {0, 1, 2, 3, 4};
     attack_cams        = {0, 1};
-    move_interval_min  = 5.0f;
-    move_interval_max  = 8.0f;
-    door_reaction_time = 5.5f;
+    move_interval_min  = 4.0f;
+    move_interval_max  = 6.5f;
+    door_reaction_time = 4.0f;
     cam_layer          = 10;
     jumpscare_layer    = 20;
 }
 
 bool RyanAnimatronic::can_move() {
     if (is_watched_on_cam()) return false;
-    move_interval_min = 3.5f;
-    move_interval_max = 5.5f;
+    move_interval_min = 2.5f;
+    move_interval_max = 4.0f;
     return true;
 }
 
