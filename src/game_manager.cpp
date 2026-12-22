@@ -69,30 +69,37 @@ void GameManager::_process(double delta) {
     if (right_door_btn) right_door_btn->set_visible(hud_visible);
     if (lights_btn)     lights_btn->set_visible(hud_visible);
 
+    if (!night_active) return;
+
     Input* input = Input::get_singleton();
     if (input->is_action_just_pressed("cam_toggle"))    camera_manager->toggle_cameras();
-    if (input->is_action_just_pressed("lights_toggle")) power_manager->toggle_lights();
+    if (input->is_action_just_pressed("lights_toggle")) on_lights_pressed();
     if (input->is_action_just_pressed("cam_right"))     camera_manager->next_camera();
     if (input->is_action_just_pressed("cam_left"))      camera_manager->prev_camera();
-    if (input->is_action_just_pressed("door_left"))     door_manager->toggle_left();
-    if (input->is_action_just_pressed("door_right"))    door_manager->toggle_right();
+    if (input->is_action_just_pressed("door_left"))     on_left_door_pressed();
+    if (input->is_action_just_pressed("door_right"))    on_right_door_pressed();
     if (input->is_action_just_pressed("troll_sound"))
         if (night_manager) night_manager->play_troll();
 }
 
 void GameManager::on_left_door_pressed() {
+    if (!door_manager || (power_manager && power_manager->is_power_out())) return;
+    if (camera_manager && camera_manager->is_open()) return;
     if (door_sfx && door_sfx->is_inside_tree()) door_sfx->play();
-    if (door_manager) door_manager->toggle_left();
+    door_manager->toggle_left();
 }
 
 void GameManager::on_right_door_pressed() {
+    if (!door_manager || (power_manager && power_manager->is_power_out())) return;
+    if (camera_manager && camera_manager->is_open()) return;
     if (door_sfx && door_sfx->is_inside_tree()) door_sfx->play();
-    if (door_manager) door_manager->toggle_right();
+    door_manager->toggle_right();
 }
 
 void GameManager::on_lights_pressed() {
+    if (!power_manager || power_manager->is_power_out()) return;
     if (lights_sfx && lights_sfx->is_inside_tree()) lights_sfx->play();
-    if (power_manager) power_manager->toggle_lights();
+    power_manager->toggle_lights();
 }
 
 void GameManager::set_hud_buttons_visible(bool visible) {
