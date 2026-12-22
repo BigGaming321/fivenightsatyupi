@@ -273,10 +273,7 @@ void Animatronic::move_to_next_cam() {
 
 void Animatronic::attack_door() {
     state       = AnimatronicState::AT_DOOR;
-    target_door = -1;
-    for (int i = 0; i < (int)attack_cams.size(); ++i)
-        if (current_cam == attack_cams[i]) { target_door = i; break; }
-    if (target_door == -1) target_door = 0;
+    target_door = (current_cam == 0) ? 0 : 1; // CAM 0 = LEFT door, CAM 1 = RIGHT door
 
     const char* side = (target_door == 0) ? "LEFT" : "RIGHT";
     UtilityFunctions::print(get_name_str(), ": AT DOOR -- ", side,
@@ -407,7 +404,7 @@ void Dean::setup() {
 
 void Student::setup() {
     all_cams           = {1, 2, 3, 4};
-    attack_cams        = {4};
+    attack_cams        = {1};
     move_interval_min  = 9.0f;
     move_interval_max  = 16.0f;
     door_reaction_time = 4.5f;
@@ -443,7 +440,7 @@ void Librarian::_ready() {
 
 void Librarian::setup() {
     all_cams           = {0, 1, 2, 3, 4};
-    attack_cams        = {0, 4};
+    attack_cams        = {0, 1};
     move_interval_min  = 12.0f;
     move_interval_max  = 20.0f;
     door_reaction_time = 5.0f;
@@ -472,7 +469,7 @@ void Librarian::on_move() {
 
 void Janitor::setup() {
     all_cams           = {0, 1, 2, 3, 4};
-    attack_cams        = {0, 4};
+    attack_cams        = {0, 1};
     move_interval_min  = 8.0f;
     move_interval_max  = 14.0f;
     door_reaction_time = 5.0f;
@@ -489,7 +486,7 @@ void Janitor::on_move() {
 
 void Oble::setup() {
     all_cams           = {0, 1, 2, 3, 4};
-    attack_cams        = {0, 4};
+    attack_cams        = {0, 1};
     move_interval_min  = 6.0f;
     move_interval_max  = 10.0f;
     door_reaction_time = 3.0f;
@@ -505,7 +502,7 @@ bool Oble::can_move() {
 
 void RyanAnimatronic::setup() {
     all_cams           = {0, 1, 2, 3, 4};
-    attack_cams        = {0, 4};
+    attack_cams        = {0, 1};
     move_interval_min  = 3.0f;
     move_interval_max  = 6.0f;
     door_reaction_time = 3.0f;
