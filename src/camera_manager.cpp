@@ -31,10 +31,6 @@ void CameraManager::_ready() {
     camera_feed = root->get_node<TextureRect>("CameraSystem/CameraFeed");
     if (!camera_feed) { UtilityFunctions::printerr("CameraManager: CameraFeed not found!"); return; }
 
-    // Camera view images (shown when a room is selected)
-    const char* image_names[5] = {
-        "Canteen", "Office", "Library", "Oblesquare", "Hallway"
-    };
     float size = 50.0f;
     camera_zones = {
         { Rect2(815.0f - size/2, 539.0f - size/2, size, size), 0 }, // Canteen
@@ -43,14 +39,6 @@ void CameraManager::_ready() {
         { Rect2(918.0f - size/2, 442.0f - size/2, size, size), 3 }, // Oblesquare 
         { Rect2(1004.0f - size/2, 351.0f - size/2, size, size), 4 }, // Hallway
     };
-    for (int i = 0; i < 5; i++) {
-        cam_images[i] = get_node<TextureRect>(image_names[i]);
-        if (!cam_images[i]) {
-            UtilityFunctions::printerr("CameraManager: image not found: ", image_names[i]);
-        } else {
-            cam_images[i]->set_visible(false);
-        }
-    }
 
     camera_paths = {
         "res://assets/cams/canteen.png",
@@ -60,9 +48,12 @@ void CameraManager::_ready() {
         "res://assets/cams/hallway.png"
     };
 
-    Ref<Texture2D> main_tex = ResourceLoader::get_singleton()->load("res://scenes/main.jpg");
-    if (main_tex.is_null()) { UtilityFunctions::printerr("CameraManager: failed to load main.jpg"); return; }
-    main_feed->set_texture(main_tex);
+    Ref<Texture2D> main_tex = ResourceLoader::get_singleton()->load("res://scenes/main.webp");
+    if (main_tex.is_null()) {
+        UtilityFunctions::printerr("CameraManager: failed to load res://scenes/main.webp");
+    } else {
+        main_feed->set_texture(main_tex);
+    }
 
     camera_feed->hide();
     load_camera(0);
@@ -75,7 +66,7 @@ void CameraManager::_ready() {
         if (!s.is_null()) cam_switch_sfx->set_stream(s);
         else UtilityFunctions::printerr("CameraManager: cam_switch.mp3 not found!");
     }
-    cam_switch_sfx->set_bus("Master");
+    cam_switch_sfx->set_bus("SFX");
     add_child(cam_switch_sfx);
   
     cam_static_sfx = memnew(AudioStreamPlayer);
@@ -116,10 +107,6 @@ void CameraManager::_unhandled_input(const Ref<InputEvent>& event) {
 void CameraManager::switch_camera(int index) {
     if (power_out) return;
 
-    for (int i = 0; i < 5; i++) {
-        if (cam_images[i]) cam_images[i]->set_visible(false);
-    }
-    if (cam_images[index]) cam_images[index]->set_visible(true);
     load_camera(index);
 
     if (cam_switch_sfx && cam_switch_sfx->get_stream().is_valid())
@@ -181,7 +168,7 @@ void CameraManager::_bind_methods() {
     ClassDB::bind_method(D_METHOD("prev_camera"),     &CameraManager::prev_camera);
     ClassDB::bind_method(D_METHOD("is_open"),         &CameraManager::is_open);
     ClassDB::bind_method(D_METHOD("switch_camera", "index"), &CameraManager::switch_camera);
-    ClassDB::bind_method(D_METHOD("_input", "event"), &CameraManager::_input);
+    ClassDB::bind_method(D_METHOD("get_camera_index"), &CameraManager::get_camera_index);
     ClassDB::bind_method(D_METHOD("reset_for_new_night"), &CameraManager::reset_for_new_night);
     ClassDB::bind_method(D_METHOD("play_static_sound"),   &CameraManager::play_static_sound);
 }

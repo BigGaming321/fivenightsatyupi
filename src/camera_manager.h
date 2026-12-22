@@ -26,7 +26,6 @@ private:
     TextureRect*   camera_feed  = nullptr;
     TextureRect*   main_feed    = nullptr;
     DoorManager*   door_manager = nullptr;
-    TextureRect*   cam_images[5] = {};
 
     std::vector<std::string> camera_paths;
     int  current_cam = 0;
