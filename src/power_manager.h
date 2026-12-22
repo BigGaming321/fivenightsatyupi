@@ -20,9 +20,9 @@ private:
     ColorRect*     light_overlay   = nullptr;
 
     float power        = 100.0f;
-    float base_drain   = 2.0f;   // % per second, lights on
-    float camera_drain = 3.0f;   // additional % per second, cams open
-    float door_drain   = 1.5f;   // % per second per closed door
+    float base_drain   = 0.8f;   // % per second, lights on
+    float camera_drain = 1.2f;   // additional % per second, cams open
+    float door_drain   = 0.7f;   // % per second per closed door
 
     bool power_out = false;
     bool lights_on = false;  
