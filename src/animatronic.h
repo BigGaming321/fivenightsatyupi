@@ -130,6 +130,8 @@ private:
     TextureRect* youwin_image   = nullptr;
 
     Timer*           move_timer    = nullptr;
+    Timer*           spawn_timer   = nullptr;
+    float            speed_multiplier = 1.0f;
     AnimatronicState state         = AnimatronicState::INACTIVE;
     int              current_cam   = 0;
     int              target_door   = -1;
@@ -163,6 +165,10 @@ private:
     void set_shared_timer(float* ptr, float duration) {
         shared_game_timer = ptr;
         game_duration     = duration;
+    }
+
+    void set_speed_multiplier(float mult) {
+        speed_multiplier = (mult > 0.0f) ? mult : 1.0f;
     }
 
     float spawn_delay_min = 5.0f;   

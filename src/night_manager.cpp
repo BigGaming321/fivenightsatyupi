@@ -106,8 +106,12 @@ void NightManager::start_current_night() {
     night_finished = false;
     night_timer    = 0.0f;
 
-    for (auto* a : animatronics)
-        if (a) a->set_shared_timer(&night_timer, cfg().game_duration);
+    for (auto* a : animatronics) {
+        if (a) {
+            a->set_shared_timer(&night_timer, cfg().game_duration);
+            a->set_speed_multiplier(cfg().speed_multiplier);
+        }
+    }
 
     activate_night_animatronics();
     night_started = true;

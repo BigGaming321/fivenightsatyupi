@@ -73,8 +73,8 @@ void Animatronic::_ready() {
     jumpscare_canvas->add_child(jumpscare_image);
     root->call_deferred("add_child", jumpscare_canvas);
 
-    jumpscare_audio = make_audio(root, get_jumpscare_audio_path(), "jumpscare", "Music Bus");
-    troll_audio     = make_audio(root, get_troll_audio_path(),     "troll", "Music Bus");
+    jumpscare_audio = make_audio(root, get_jumpscare_audio_path(), "jumpscare", "SFX");
+    troll_audio     = make_audio(root, get_troll_audio_path(),     "troll", "SFX");
 
     troll_timer = rng->randf_range(troll_interval_min, troll_interval_max);
 
@@ -82,6 +82,11 @@ void Animatronic::_ready() {
     move_timer->set_one_shot(true);
     add_child(move_timer);
     move_timer->connect("timeout", callable_mp(this, &Animatronic::move_to_next_cam));
+
+    spawn_timer = memnew(Timer);
+    spawn_timer->set_one_shot(true);
+    add_child(spawn_timer);
+    spawn_timer->connect("timeout", callable_mp(this, &Animatronic::do_spawn));
 
     current_cam = all_cams[rng->randi_range(0, (int)all_cams.size() - 1)];
 
@@ -95,11 +100,7 @@ void Animatronic::activate() {
     float spawn_delay = rng->randf_range(spawn_delay_min, spawn_delay_max);
     UtilityFunctions::print(get_name_str(), ": will spawn in ", spawn_delay, "s");
 
-    Timer* spawn_timer = memnew(Timer);
-    spawn_timer->set_one_shot(true);
-    add_child(spawn_timer);
-    spawn_timer->connect("timeout", callable_mp(this, &Animatronic::do_spawn));
-    spawn_timer->start(spawn_delay);
+    if (spawn_timer) spawn_timer->start(spawn_delay);
 }
 
 void Animatronic::do_spawn() {
@@ -113,6 +114,7 @@ void Animatronic::do_spawn() {
 void Animatronic::deactivate() {
     state = AnimatronicState::INACTIVE;
     if (move_timer) move_timer->stop();
+    if (spawn_timer) spawn_timer->stop();
     hide_cam_overlay();
     waiting_at_door = false;
     power_out       = false;
@@ -186,11 +188,7 @@ void Animatronic::_process(double delta) {
                     // Re-schedule a future spawn
                     float respawn_delay = rng->randf_range(spawn_delay_min, spawn_delay_max);
                     UtilityFunctions::print(get_name_str(), ": will respawn in ", respawn_delay, "s");
-                    Timer* t = memnew(Timer);
-                    t->set_one_shot(true);
-                    add_child(t);
-                    t->connect("timeout", callable_mp(this, &Animatronic::do_spawn));
-                    t->start(respawn_delay);
+                    if (spawn_timer) spawn_timer->start(respawn_delay);
                 } else {
                     UtilityFunctions::print(get_name_str(), ": door blocked -- retreating to next cam");
                     std::vector<int> safe;
@@ -241,7 +239,7 @@ void Animatronic::hide_cam_overlay() {
 // Animatronic (base) -- movement
 
 void Animatronic::schedule_next_move() {
-    float t = rng->randf_range(move_interval_min, move_interval_max);
+    float t = rng->randf_range(move_interval_min, move_interval_max) * speed_multiplier;
     move_timer->start(t);
     UtilityFunctions::print(get_name_str(), ": [CAM ", current_cam, "] next move in ", t, "s");
 }
